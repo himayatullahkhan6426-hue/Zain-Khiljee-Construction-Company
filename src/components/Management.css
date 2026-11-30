@@ -390,3 +390,26 @@
     font-size: 13px;
   }
 }
+
+
+.management-clickable-row {
+  cursor: pointer;
+}
+
+.management-clickable-row:hover {
+  background: #eff6ff;
+}
+
+.management-clickable-row td[role="button"] {
+  cursor: pointer;
+}
+
+.management-clickable-row td[role="button"]:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.management-clickable-row td[role="button"]:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}

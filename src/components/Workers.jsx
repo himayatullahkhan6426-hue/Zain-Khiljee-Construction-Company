@@ -1,7 +1,20 @@
-
+import { useState } from 'react'
 import Management from './Management'
+import WorkerDetails from './WorkerDetails'
 
 function Workers({ onBack }) {
+  const [selectedWorker, setSelectedWorker] = useState(null)
+
+  if (selectedWorker) {
+    return (
+      <WorkerDetails
+        worker={selectedWorker}
+        onBack={() => setSelectedWorker(null)}
+        onDashboard={onBack}
+      />
+    )
+  }
+
   return (
     <Management
       title="Workers"
@@ -9,13 +22,10 @@ function Workers({ onBack }) {
       tableName="workers"
       icon="👷"
       onBack={onBack}
+      onRecordClick={setSelectedWorker}
       searchFields={['name', 'phone', 'role', 'address', 'status']}
       fields={[
-        {
-          name: 'name',
-          label: 'Worker Name',
-          required: true
-        },
+        { name: 'name', label: 'Worker Name', required: true },
         {
           name: 'phone',
           label: 'Phone Number',
@@ -46,10 +56,7 @@ function Workers({ onBack }) {
           type: 'number',
           required: true
         },
-        {
-          name: 'address',
-          label: 'Address'
-        },
+        { name: 'address', label: 'Address' },
         {
           name: 'joiningDate',
           label: 'Joining Date',
@@ -60,10 +67,7 @@ function Workers({ onBack }) {
           label: 'Employment Status',
           type: 'select',
           required: true,
-          options: [
-            'Active',
-            'Inactive'
-          ]
+          options: ['Active', 'Inactive']
         },
         {
           name: 'notes',

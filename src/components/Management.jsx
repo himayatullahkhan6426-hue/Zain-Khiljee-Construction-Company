@@ -12,7 +12,8 @@ function Management({
   columns,
   icon,
   searchFields,
-  onBack
+  onBack,
+  onRecordClick
 }) {
   const records = useLiveQuery(
     () => db[tableName].orderBy('createdAt').reverse().toArray(),
@@ -132,11 +133,16 @@ function Management({
     }
   }
 
+  function handleRecordClick(record) {
+    if (typeof onRecordClick === 'function') {
+      onRecordClick(record)
+    }
+  }
+
   return (
     <div className="management-page">
 
       <header className="management-header">
-
         <div className="management-heading">
 
           <button
@@ -153,12 +159,12 @@ function Management({
         </div>
 
         <button
+          type="button"
           className="management-add-btn"
           onClick={openAddForm}
         >
           + Add New
         </button>
-
       </header>
 
       <section className="management-stats">
@@ -178,7 +184,6 @@ function Management({
       <section className="management-content">
 
         <div className="management-toolbar">
-
           <h2>All {title}</h2>
 
           <input
@@ -187,7 +192,6 @@ function Management({
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
-
         </div>
 
         {filteredRecords.length === 0 ? (
@@ -209,6 +213,7 @@ function Management({
 
             {!search && (
               <button
+                type="button"
                 className="management-add-btn"
                 onClick={openAddForm}
               >
@@ -228,7 +233,9 @@ function Management({
                   <th>#</th>
 
                   {columns.map(column => (
-                    <th key={column.key}>{column.label}</th>
+                    <th key={column.key}>
+                      {column.label}
+                    </th>
                   ))}
 
                   <th>Actions</th>
@@ -237,22 +244,52 @@ function Management({
 
               <tbody>
                 {filteredRecords.map((record, index) => (
-                  <tr key={record.id}>
+
+                  <tr
+                    key={record.id}
+                    className={
+                      onRecordClick
+                        ? 'management-clickable-row'
+                        : ''
+                    }
+                  >
 
                     <td>{index + 1}</td>
 
                     {columns.map(column => (
-                      <td key={column.key}>
+
+                      <td
+                        key={column.key}
+                        onClick={() => handleRecordClick(record)}
+                        onKeyDown={e => {
+                          if (
+                            e.key === 'Enter' ||
+                            e.key === ' '
+                          ) {
+                            e.preventDefault()
+                            handleRecordClick(record)
+                          }
+                        }}
+                        role={onRecordClick ? 'button' : undefined}
+                        tabIndex={onRecordClick ? 0 : undefined}
+                        title={
+                          onRecordClick
+                            ? 'Click to view worker details'
+                            : undefined
+                        }
+                      >
                         {column.format
                           ? column.format(record[column.key], record)
                           : record[column.key] || '—'}
                       </td>
+
                     ))}
 
                     <td>
                       <div className="management-actions">
 
                         <button
+                          type="button"
                           className="management-edit-btn"
                           onClick={() => openEditForm(record)}
                         >
@@ -260,6 +297,7 @@ function Management({
                         </button>
 
                         <button
+                          type="button"
                           className="management-delete-btn"
                           onClick={() => deleteRecord(record)}
                         >
@@ -270,6 +308,7 @@ function Management({
                     </td>
 
                   </tr>
+
                 ))}
               </tbody>
 
@@ -297,13 +336,16 @@ function Management({
 
               <div>
                 <h2>
-                  {editingRecord ? `Edit ${title}` : `Add New ${title}`}
+                  {editingRecord
+                    ? `Edit ${title}`
+                    : `Add New ${title}`}
                 </h2>
 
                 <p>Enter the information below.</p>
               </div>
 
               <button
+                type="button"
                 className="management-close-btn"
                 onClick={() => setShowForm(false)}
               >
@@ -320,7 +362,9 @@ function Management({
 
                   <div
                     className={`management-form-group ${
-                      field.fullWidth ? 'management-full-width' : ''
+                      field.fullWidth
+                        ? 'management-full-width'
+                        : ''
                     }`}
                     key={field.name}
                   >
@@ -404,7 +448,9 @@ function Management({
                   type="submit"
                   className="management-save-btn"
                 >
-                  {editingRecord ? 'Update Record' : 'Save Record'}
+                  {editingRecord
+                    ? 'Update Record'
+                    : 'Save Record'}
                 </button>
 
               </div>
