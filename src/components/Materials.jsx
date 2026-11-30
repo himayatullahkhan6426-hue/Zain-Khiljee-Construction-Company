@@ -1,13 +1,14 @@
 
 import Management from './Management'
 
-function Materials() {
+function Materials({ onBack }) {
   return (
     <Management
       title="Materials"
       description="Manage construction materials and stock records."
       tableName="materials"
       icon="📦"
+      onBack={onBack}
       searchFields={['name', 'category', 'supplier', 'unit']}
       fields={[
         {

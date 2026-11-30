@@ -11,7 +11,8 @@ function Management({
   fields,
   columns,
   icon,
-  searchFields
+  searchFields,
+  onBack
 }) {
   const records = useLiveQuery(
     () => db[tableName].orderBy('createdAt').reverse().toArray(),
@@ -136,9 +137,19 @@ function Management({
 
       <header className="management-header">
 
-        <div>
+        <div className="management-heading">
+
+          <button
+            type="button"
+            className="management-back-btn"
+            onClick={onBack}
+          >
+            ← Back to Dashboard
+          </button>
+
           <h1>{icon} {title}</h1>
           <p>{description}</p>
+
         </div>
 
         <button
@@ -185,7 +196,9 @@ function Management({
             <div className="management-empty-icon">{icon}</div>
 
             <h3>
-              {search ? 'No matching records found' : `No ${title.toLowerCase()} yet`}
+              {search
+                ? 'No matching records found'
+                : `No ${title.toLowerCase()} yet`}
             </h3>
 
             <p>
@@ -326,7 +339,9 @@ function Management({
                         onChange={handleChange}
                         required={field.required}
                       >
-                        <option value="">Select {field.label}</option>
+                        <option value="">
+                          Select {field.label}
+                        </option>
 
                         {field.options.map(option => (
                           <option key={option} value={option}>

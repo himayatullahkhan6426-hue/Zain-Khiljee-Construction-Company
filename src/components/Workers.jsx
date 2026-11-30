@@ -1,13 +1,14 @@
 
 import Management from './Management'
 
-function Workers() {
+function Workers({ onBack }) {
   return (
     <Management
       title="Workers"
       description="Manage construction workers and their employment records."
       tableName="workers"
       icon="👷"
+      onBack={onBack}
       searchFields={['name', 'phone', 'role', 'address', 'status']}
       fields={[
         {

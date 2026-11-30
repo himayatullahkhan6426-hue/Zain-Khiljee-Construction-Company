@@ -57,6 +57,33 @@ function hexToBytes(hex) {
 }
 
 // ==========================================
+// DASHBOARD MODULES
+// ==========================================
+
+const modules = [
+  {
+    name: 'Clients',
+    icon: '👥',
+    description: 'Manage company clients'
+  },
+  {
+    name: 'Materials',
+    icon: '📦',
+    description: 'Manage construction materials'
+  },
+  {
+    name: 'Workers',
+    icon: '👷',
+    description: 'Manage workers and labour'
+  },
+  {
+    name: 'Engineer',
+    icon: '👨‍💻',
+    description: 'Manage company engineers'
+  }
+]
+
+// ==========================================
 // MAIN APP
 // ==========================================
 
@@ -75,8 +102,19 @@ function App() {
   const [success, setSuccess] = useState('')
   const [processing, setProcessing] = useState(false)
 
-  // Dashboard navigation
   const [activePage, setActivePage] = useState('Dashboard')
+
+  // ==========================================
+  // NAVIGATION
+  // ==========================================
+
+  function openPage(page) {
+    setActivePage(page)
+  }
+
+  function backToDashboard() {
+    setActivePage('Dashboard')
+  }
 
   // ==========================================
   // CHECK EXISTING SESSION
@@ -321,33 +359,23 @@ function App() {
   }
 
   // ==========================================
-  // DASHBOARD MODULES
-  // ==========================================
-
-  const modules = [
-    { name: 'Clients', icon: '👥', description: 'Manage company clients' },
-    { name: 'Materials', icon: '📦', description: 'Manage construction materials' },
-    { name: 'Workers', icon: '👷', description: 'Manage workers and labour' },
-    { name: 'Engineer', icon: '👨‍💻', description: 'Manage company engineers' }
-  ]
-
-  // ==========================================
   // ACTIVE COMPONENT
   // ==========================================
 
   function renderActivePage() {
     switch (activePage) {
+
       case 'Clients':
-        return <Clients onBack={() => setActivePage('Dashboard')} />
+        return <Clients onBack={backToDashboard} />
 
       case 'Materials':
-        return <Materials onBack={() => setActivePage('Dashboard')} />
+        return <Materials onBack={backToDashboard} />
 
       case 'Workers':
-        return <Workers onBack={() => setActivePage('Dashboard')} />
+        return <Workers onBack={backToDashboard} />
 
       case 'Engineer':
-        return <Engineers onBack={() => setActivePage('Dashboard')} />
+        return <Engineers onBack={backToDashboard} />
 
       default:
         return (
@@ -401,12 +429,13 @@ function App() {
                     type="button"
                     className="module-card"
                     key={module.name}
-                    onClick={() => setActivePage(
+                    onClick={() => openPage(
                       module.name === 'Engineer'
                         ? 'Engineer'
                         : module.name
                     )}
                   >
+
                     <span className="module-icon">
                       {module.icon}
                     </span>
@@ -414,6 +443,7 @@ function App() {
                     <h3>{module.name}</h3>
 
                     <p>{module.description}</p>
+
                   </button>
                 ))}
 
@@ -542,6 +572,7 @@ function App() {
 
             {(!hasPassword || forgotPassword) && (
               <>
+
                 <label
                   htmlFor="confirm-password"
                   className="confirm-label"
@@ -564,6 +595,7 @@ function App() {
                 <p className="password-hint">
                   Use at least 8 characters.
                 </p>
+
               </>
             )}
 

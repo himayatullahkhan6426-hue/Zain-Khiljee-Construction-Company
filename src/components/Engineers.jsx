@@ -1,13 +1,14 @@
 
 import Management from './Management'
 
-function Engineers() {
+function Engineers({ onBack }) {
   return (
     <Management
       title="Engineers"
       description="Manage company engineers and their professional records."
       tableName="engineers"
       icon="👨‍💻"
+      onBack={onBack}
       searchFields={[
         'name',
         'phone',
