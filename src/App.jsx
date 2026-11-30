@@ -1,17 +1,13 @@
 
 import { useEffect, useState } from 'react'
-import Dexie from 'dexie'
 import './App.css'
 
-// ==========================================
-// DATABASE
-// ==========================================
+import db from './database/db'
 
-const db = new Dexie('ZainKhiljeeConstructionDB')
-
-db.version(1).stores({
-  settings: 'key'
-})
+import Clients from './components/Clients'
+import Materials from './components/Materials'
+import Workers from './components/Workers'
+import Engineers from './components/Engineers'
 
 // ==========================================
 // PASSWORD HASHING
@@ -78,6 +74,9 @@ function App() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [processing, setProcessing] = useState(false)
+
+  // Dashboard navigation
+  const [activePage, setActivePage] = useState('Dashboard')
 
   // ==========================================
   // CHECK EXISTING SESSION
@@ -146,6 +145,7 @@ function App() {
       setIsLoggedIn(true)
       setPassword('')
       setConfirmPassword('')
+      setActivePage('Dashboard')
     } catch (err) {
       console.error(err)
       setError('Could not save password. Please try again.')
@@ -188,6 +188,7 @@ function App() {
 
       setIsLoggedIn(true)
       setPassword('')
+      setActivePage('Dashboard')
     } catch (err) {
       console.error(err)
       setError('Login failed. Please try again.')
@@ -197,8 +198,7 @@ function App() {
   }
 
   // ==========================================
-  // FORGOT PASSWORD / RESET PASSWORD
-  // NO VERIFICATION REQUIRED
+  // RESET PASSWORD
   // ==========================================
 
   async function handlePasswordReset(e) {
@@ -231,8 +231,6 @@ function App() {
       const salt = createSalt()
       const hash = await hashPassword(password, salt)
 
-      // Replace only the password record.
-      // Other database records remain untouched.
       await db.settings.put({
         key: 'password',
         salt: bytesToHex(salt),
@@ -244,7 +242,9 @@ function App() {
       setForgotPassword(false)
       setShowPassword(false)
 
-      setSuccess('Password updated successfully. You can now log in with your new password.')
+      setSuccess(
+        'Password updated successfully. You can now log in with your new password.'
+      )
     } catch (err) {
       console.error(err)
       setError('Could not update password. Please try again.')
@@ -254,7 +254,7 @@ function App() {
   }
 
   // ==========================================
-  // OPEN FORGOT PASSWORD
+  // FORGOT PASSWORD
   // ==========================================
 
   function openForgotPassword() {
@@ -297,6 +297,7 @@ function App() {
       })
 
       setIsLoggedIn(false)
+      setActivePage('Dashboard')
       setPassword('')
       setError('')
       setSuccess('')
@@ -320,78 +321,125 @@ function App() {
   }
 
   // ==========================================
-  // DASHBOARD
+  // DASHBOARD MODULES
   // ==========================================
 
-  if (isLoggedIn) {
-    return (
-      <div className="dashboard">
+  const modules = [
+    { name: 'Clients', icon: '👥', description: 'Manage company clients' },
+    { name: 'Materials', icon: '📦', description: 'Manage construction materials' },
+    { name: 'Workers', icon: '👷', description: 'Manage workers and labour' },
+    { name: 'Engineer', icon: '👨‍💻', description: 'Manage company engineers' }
+  ]
 
-        <header className="dashboard-header">
-          <div className="brand">
-            <div className="brand-icon">ZK</div>
+  // ==========================================
+  // ACTIVE COMPONENT
+  // ==========================================
 
-            <div className="brand-info">
-              <h2>Zain Khiljee</h2>
-              <span>CONSTRUCTION COMPANY</span>
-            </div>
-          </div>
+  function renderActivePage() {
+    switch (activePage) {
+      case 'Clients':
+        return <Clients onBack={() => setActivePage('Dashboard')} />
 
-          <button
-            className="logout-btn"
-            onClick={handleLogout}
-          >
-            <span>↪</span> Logout
-          </button>
-        </header>
+      case 'Materials':
+        return <Materials onBack={() => setActivePage('Dashboard')} />
 
-        <main className="dashboard-content">
+      case 'Workers':
+        return <Workers onBack={() => setActivePage('Dashboard')} />
 
-          <div className="welcome-card">
-            <div className="welcome-icon">🏗️</div>
+      case 'Engineer':
+        return <Engineers onBack={() => setActivePage('Dashboard')} />
 
-            <h1>Welcome to Zain Khiljee Construction</h1>
+      default:
+        return (
+          <div className="dashboard">
 
-            <p>
-              Your company management system is ready.
-            </p>
+            <header className="dashboard-header">
 
-            <div className="status">
-              <span></span>
-              Secure local session active
-            </div>
-          </div>
+              <div className="brand">
+                <div className="brand-icon">ZK</div>
 
-          <h2 className="section-title">Dashboard</h2>
-
-          <div className="dashboard-grid">
-            {[
-              ['Projects', '🏗️'],
-              ['Clients', '👥'],
-              ['Payments', '💳'],
-              ['Expenses', '🧾'],
-              ['Materials', '📦'],
-              ['Workers', '👷']
-            ].map(([name, icon]) => (
-              <div className="module-card" key={name}>
-                <span className="module-icon">{icon}</span>
-                <h3>{name}</h3>
-                <p>Coming soon</p>
+                <div className="brand-info">
+                  <h2>Zain Khiljee</h2>
+                  <span>CONSTRUCTION COMPANY</span>
+                </div>
               </div>
-            ))}
+
+              <button
+                className="logout-btn"
+                onClick={handleLogout}
+              >
+                <span>↪</span> Logout
+              </button>
+
+            </header>
+
+            <main className="dashboard-content">
+
+              <div className="welcome-card">
+
+                <div className="welcome-icon">🏗️</div>
+
+                <h1>Welcome to Zain Khiljee Construction</h1>
+
+                <p>
+                  Your company management system is ready.
+                </p>
+
+                <div className="status">
+                  <span></span>
+                  Secure local session active
+                </div>
+
+              </div>
+
+              <h2 className="section-title">Dashboard</h2>
+
+              <div className="dashboard-grid">
+
+                {modules.map(module => (
+                  <button
+                    type="button"
+                    className="module-card"
+                    key={module.name}
+                    onClick={() => setActivePage(
+                      module.name === 'Engineer'
+                        ? 'Engineer'
+                        : module.name
+                    )}
+                  >
+                    <span className="module-icon">
+                      {module.icon}
+                    </span>
+
+                    <h3>{module.name}</h3>
+
+                    <p>{module.description}</p>
+                  </button>
+                ))}
+
+              </div>
+
+            </main>
+
+            <footer className="footer">
+              © {new Date().getFullYear()} Zain Khiljee Construction Company
+            </footer>
+
           </div>
-        </main>
-
-        <footer className="footer">
-          © {new Date().getFullYear()} Zain Khiljee Construction Company
-        </footer>
-
-      </div>
-    )
+        )
+    }
   }
 
   // ==========================================
-  // PASSWORD SETUP / LOGIN / RESET PAGE
+  // SHOW DASHBOARD / MODULES
+  // ==========================================
+
+  if (isLoggedIn) {
+    return renderActivePage()
+  }
+
+  // ==========================================
+  // AUTHENTICATION PAGE
   // ==========================================
 
   const pageTitle = !hasPassword
@@ -411,13 +459,9 @@ function App() {
 
       <div className="auth-container">
 
-        {/* COMPANY BRANDING */}
-
         <div className="auth-brand">
 
-          <div className="logo-box">
-            ZK
-          </div>
+          <div className="logo-box">ZK</div>
 
           <h1>ZAIN KHILJEE</h1>
 
@@ -429,12 +473,14 @@ function App() {
 
         </div>
 
-        {/* AUTHENTICATION CARD */}
-
         <div className="auth-card">
 
           <div className="lock-icon">
-            {!hasPassword ? '🔒' : forgotPassword ? '🔑' : '🔐'}
+            {!hasPassword
+              ? '🔒'
+              : forgotPassword
+                ? '🔑'
+                : '🔐'}
           </div>
 
           <h2>{pageTitle}</h2>
@@ -476,7 +522,7 @@ function App() {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 required
-                minLength={hasPassword ? 8 : 8}
+                minLength={8}
                 autoComplete={
                   !hasPassword || forgotPassword
                     ? 'new-password'

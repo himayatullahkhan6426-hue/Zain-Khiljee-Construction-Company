@@ -1,0 +1,380 @@
+
+.clients-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+  background: #f5f8ff;
+  color: #172554;
+}
+
+.clients-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.clients-heading h1 {
+  font-size: 27px;
+  margin: 14px 0 6px;
+  color: #1e3a8a;
+}
+
+.clients-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.clients-back-btn {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.add-client-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-client-btn:hover,
+.save-client-btn:hover {
+  background: #1d4ed8;
+}
+
+.clients-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 200px));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.clients-stat-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(30, 64, 175, 0.04);
+}
+
+.clients-stat-card span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.clients-stat-card h2 {
+  font-size: 27px;
+  color: #2563eb;
+  margin-top: 8px;
+}
+
+.clients-content {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(30, 64, 175, 0.04);
+}
+
+.clients-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.clients-toolbar h2 {
+  font-size: 19px;
+  color: #1e3a8a;
+}
+
+.clients-toolbar input {
+  width: 320px;
+  max-width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+.clients-toolbar input:focus,
+.client-form-group input:focus,
+.client-form-group textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.clients-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.clients-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.clients-table th {
+  background: #eff6ff;
+  color: #1e40af;
+  text-align: left;
+  padding: 14px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.clients-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.client-name-cell {
+  font-weight: 700;
+  color: #1e3a8a !important;
+}
+
+.client-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.edit-client-btn,
+.delete-client-btn {
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+
+.edit-client-btn {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.delete-client-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.clients-empty {
+  text-align: center;
+  padding: 55px 15px;
+}
+
+.clients-empty-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.clients-empty h3 {
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.clients-empty p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.client-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.client-modal {
+  background: white;
+  width: 100%;
+  max-width: 620px;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  margin: auto;
+}
+
+.client-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.client-modal-header h2 {
+  font-size: 21px;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+
+.client-modal-header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.close-client-modal {
+  border: none;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 25px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.client-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.client-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.client-form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.client-form-group input,
+.client-form-group textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+}
+
+.client-form-group textarea {
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.client-form-error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-top: 17px;
+}
+
+.client-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.cancel-client-btn,
+.save-client-btn {
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.cancel-client-btn {
+  background: white;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.save-client-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+}
+
+@media (max-width: 700px) {
+  .clients-page {
+    padding: 18px 13px;
+  }
+
+  .clients-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .clients-heading h1 {
+    font-size: 23px;
+  }
+
+  .clients-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .clients-stat-card {
+    padding: 15px;
+  }
+
+  .clients-content {
+    padding: 15px;
+  }
+
+  .clients-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .clients-toolbar input {
+    width: 100%;
+  }
+
+  .client-modal {
+    padding: 18px;
+  }
+
+  .client-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .client-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-client-btn,
+  .save-client-btn {
+    width: 100%;
+  }
+}
